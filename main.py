@@ -12,6 +12,7 @@ ENTRY = "★★★★☆ — Types 'just one quick question' at 11pm, then stays
 def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
+    assert "\n" not in ENTRY, "entry must be a single line"
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
         f.write(ENTRY)
